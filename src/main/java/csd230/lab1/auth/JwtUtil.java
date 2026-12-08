@@ -5,6 +5,7 @@ import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
@@ -20,9 +21,9 @@ import java.util.stream.Collectors;
 @Component
 public class JwtUtil {
 
-    // Demo only: a hardcoded secret is fine for learning, but never do this in production.
-    // The same secret signs the token when it is created and checks it when it comes back.
-    private final String secret_key = "mysecretkey";
+    // The signing value comes from the settings (app.jwt.secret), not from the code.
+    // The same value signs the token when it is created and checks it when it comes back.
+    private final String secret_key;
 
     // How long a token is valid, in milliseconds: 60 * 60 * 1000 = 1 hour
     private long accessTokenValidity = 60 * 60 * 1000;
@@ -33,7 +34,8 @@ public class JwtUtil {
     private final String TOKEN_HEADER = "Authorization";
     private final String TOKEN_PREFIX = "Bearer ";
 
-    public JwtUtil() {
+    public JwtUtil(@Value("${app.jwt.secret}") String secretKey) {
+        this.secret_key = secretKey;
         // The parser verifies the signature using the secret
         this.jwtParser = Jwts.parser().setSigningKey(secret_key);
     }
