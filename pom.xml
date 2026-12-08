@@ -50,6 +50,12 @@
 		</dependency>
 
 		<!-- MySQL Connector -->
+		<!-- H2: small in-memory database, used for the tests (CI) and for the cloud demo -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
