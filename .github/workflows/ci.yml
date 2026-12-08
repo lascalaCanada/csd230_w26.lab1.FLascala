@@ -51,3 +51,23 @@ jobs:
           ./mvnw -B clean verify
       - name: Build the Linux application image
         run: docker build --tag course-app:ci .
+
+  deploy:
+    # Runs only after the test job passes, and only for a push to this branch
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/lab7-cloud-deployment'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Render to deploy this commit
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "Missing secret RENDER_DEPLOY_HOOK_URL"
+            exit 1
+          fi
+          # The hook URL is secret, so it is never printed
+          curl --fail --silent --show-error --request POST --get \
+            --data-urlencode "ref=$GITHUB_SHA" \
+            "$RENDER_DEPLOY_HOOK_URL" > /dev/null
+          echo "Deploy requested for commit $GITHUB_SHA"
