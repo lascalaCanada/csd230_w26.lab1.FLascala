@@ -20,7 +20,6 @@ import CartPage from './pages/CartPage.jsx';
 // Every other page is inside ProtectedRoute, so it needs a token.
 export default function App() {
   return <AuthProvider><main className="app-container">
-    <h1>My Bookstore Frontend</h1>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute />}><Route path="*" element={<SignedInBookApp />} /></Route>
@@ -175,7 +174,7 @@ function BookApp() {
       <Route path="/laptops" element={<LaptopListPage laptops={laptops} loading={laptopsLoading} error={laptopsError}
         onDelete={handleDeleteLaptop} onUpdate={handleUpdateLaptop} canManage={isAdmin} onAddToCart={changeCart} cartPending={cartLoading || cartPending} />} />
       <Route path="/laptops/add" element={isAdmin ? <LaptopForm onLaptopAdded={handleLaptopAdded} /> : <p role="alert">Administrator access is required.</p>} />
-      <Route path="*" element={<h2>Page not found</h2>} />
+      <Route path="*" element={<h2 className="page-title">Page not found</h2>} />
     </Routes>
   </>;
 }

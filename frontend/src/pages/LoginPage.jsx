@@ -27,13 +27,17 @@ export default function LoginPage() {
   // Someone who is already signed in has nothing to do here
   if (token) return <Navigate to="/inventory" replace />;
 
-  return <form onSubmit={handleSubmit}>
+  return <div className="login-wrap">
+    <p className="brand">Pagebyte</p>
+    <p className="tagline">Sign in to browse books, laptops and magazines.</p>
+  <form onSubmit={handleSubmit}>
     <h2>Sign in</h2>
     {/* api/client.js sends ?reauth=true after a protected 401; a 401 alone cannot prove expiration */}
     {search.get('reauth') === 'true' && <p role="status">Your session has expired or is invalid. Please sign in again.</p>}
     <label>Username<input autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required /></label>
     <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
-    <button disabled={pending}>Sign in</button>
+    <button className="btn btn-primary" disabled={pending}>Sign in</button>
     {error && <p role="alert">{error}</p>}
-  </form>;
+  </form>
+  </div>;
 }

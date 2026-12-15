@@ -39,7 +39,7 @@ export default function MagazineForm({ onMagazineAdded }) {
     <label>Copies<input type="number" min="0" step="1" value={copies} onChange={e => setCopies(e.target.value)} required /></label>
     <label>Order Quantity<input type="number" min="0" step="1" value={orderQty} onChange={e => setOrderQty(e.target.value)} required /></label>
     <label>Current Issue<input type="datetime-local" step="1" value={currentIssue} onChange={e => setCurrentIssue(e.target.value)} required /></label>
-    <button disabled={saving}>Save Magazine</button>
+    <button className="btn btn-primary" disabled={saving}>Save Magazine</button>
     {error && <p role="alert">{error}</p>}
   </form>;
 }

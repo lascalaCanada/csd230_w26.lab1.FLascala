@@ -1,4 +1,5 @@
 import errorText from '../utils/errorText.js';
+import ProductCard from './ProductCard.jsx';
 import { useState } from 'react';
 
 // One laptop row. It can show the laptop or an inline edit form (same idea as BookRow.jsx)
@@ -29,7 +30,7 @@ export default function LaptopRow({ laptop, onDelete, onUpdate, onAddToCart, car
     finally { setSaving(false); }
   }
 
-  if (isEditing) return <form className="laptop-row editing" onSubmit={handleSave}>
+  if (isEditing) return <form className="product-card editing" onSubmit={handleSave}>
     {/* ?? '' avoids a React warning when a text field is null */}
     <label>Brand<input name="brand" value={draft.brand ?? ''} onChange={handleChange} required /></label>
     <label>Description<input name="description" value={draft.description ?? ''} onChange={handleChange} required /></label>
@@ -38,17 +39,13 @@ export default function LaptopRow({ laptop, onDelete, onUpdate, onAddToCart, car
     <label>Copies<input name="copies" type="number" min="0" step="1" value={draft.copies} onChange={handleChange} required /></label>
     <label>RAM (GB)<input name="ramGb" type="number" min="0" step="1" value={draft.ramGb} onChange={handleChange} required /></label>
     <label>Storage (GB)<input name="storageGb" type="number" min="0" step="1" value={draft.storageGb} onChange={handleChange} required /></label>
-    <button disabled={saving}>Save</button>
-    <button type="button" disabled={saving} onClick={() => setIsEditing(false)}>Cancel</button>
+    <button className="btn btn-primary" disabled={saving}>Save</button>
+    <button type="button" className="btn btn-secondary" disabled={saving} onClick={() => setIsEditing(false)}>Cancel</button>
     {error && <p role="alert">{error}</p>}
   </form>;
 
-  return <article className="laptop-row">
-    <h3>{laptop.brand} - {laptop.description}</h3>
-    <p>ID: {laptop.id} | Processor: {laptop.processor} | RAM: {laptop.ramGb} GB | Storage: {laptop.storageGb} GB</p>
-    <p>Price: ${Number(laptop.price).toFixed(2)} | Copies: {laptop.copies}</p>
-    <button disabled={cartPending} onClick={() => onAddToCart(laptop.id)}>Add to Cart</button>
-    {canManage && <button onClick={beginEdit}>Edit</button>}
-    {canManage && <button onClick={() => onDelete(laptop.id)}>Delete</button>}
-  </article>;
+  return <ProductCard kind="laptop" icon="💻" title={`${laptop.brand} - ${laptop.description}`}
+    details={`${laptop.processor} | ${laptop.ramGb} GB RAM | ${laptop.storageGb} GB storage`} price={laptop.price} stock={laptop.copies}
+    cartPending={cartPending} canManage={canManage}
+    onAddToCart={() => onAddToCart(laptop.id)} onEdit={beginEdit} onDelete={() => onDelete(laptop.id)} />;
 }

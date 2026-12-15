@@ -1,20 +1,25 @@
-import { Link, useNavigate } from 'react-router';
+import { NavLink, Link, useNavigate } from 'react-router';
 import useAuth from '../hooks/useAuth.js';
 
-// Link changes the URL without reloading the page. The bar stays visible because it is outside Routes
+// NavLink changes the URL without reloading the page and marks the open page with the class "active".
+// The bar stays visible because it is outside Routes
 export default function NavBar({ cartCount }) {
   const { logout, isAdmin } = useAuth();
   const navigate = useNavigate();
-  return <nav>
-    <Link to="/">Home</Link>
-    <Link to="/inventory">Books</Link>
-    {/* Add links are only shown to administrators */}
-    {isAdmin && <Link to="/add">Add Book</Link>}
-    <Link to="/magazines">Magazines</Link>
-    <Link to="/laptops">Laptops</Link>
-    {isAdmin && <Link to="/laptops/add">Add Laptop</Link>}
-    <Link to="/cart">Cart ({cartCount})</Link>
-    {/* Logout clears the token first, then goes to the login page */}
-    <button onClick={() => { logout(); navigate('/login', { replace: true }); }}>Logout</button>
-  </nav>;
+  return <header>
+    <nav className="site-nav" aria-label="Main">
+      <Link to="/" className="brand">Pagebyte</Link>
+      <div className="nav-links">
+        <NavLink to="/inventory">Books</NavLink>
+        <NavLink to="/magazines">Magazines</NavLink>
+        <NavLink to="/laptops" end>Laptops</NavLink>
+        {/* Add links are only shown to administrators */}
+        {isAdmin && <NavLink to="/add">Add Book</NavLink>}
+        {isAdmin && <NavLink to="/laptops/add">Add Laptop</NavLink>}
+      </div>
+      <NavLink to="/cart" className="cart-link" aria-label={`Cart, ${cartCount} items`}>Cart<span className="badge">{cartCount}</span></NavLink>
+      {/* Logout clears the token first, then goes to the login page */}
+      <button className="btn btn-ghost" onClick={() => { logout(); navigate('/login', { replace: true }); }}>Logout</button>
+    </nav>
+  </header>;
 }

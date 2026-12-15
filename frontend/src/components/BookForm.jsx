@@ -41,7 +41,7 @@ export default function BookForm({ onBookAdded }) {
     <label>Author<input value={author} onChange={e => setAuthor(e.target.value)} required /></label>
     <label>Price<input type="number" min="0" step="0.01" value={price} onChange={e => setPrice(e.target.value)} required /></label>
     <label>Copies<input type="number" min="0" step="1" value={copies} onChange={e => setCopies(e.target.value)} required /></label>
-    <button disabled={saving}>Save Book</button>
+    <button className="btn btn-primary" disabled={saving}>Save Book</button>
     {error && <p role="alert">{error}</p>}
   </form>;
 }

@@ -46,13 +46,13 @@ export default function MagazineListPage({ onAddToCart, cartPending }) {
   }
 
   return <section>
-    <h1>Magazines</h1>
+    <h2 className="page-title">Magazines</h2>
     {/* The add form is only shown to administrators */}
     {isAdmin && <MagazineForm onMagazineAdded={savedMagazine => { if (isCurrent()) setMagazines(previous => [...previous, savedMagazine]); }} />}
-    {loading && <p>Loading magazines...</p>}
+    {loading && <p className="muted">Loading magazines...</p>}
     {error && <p role="alert">{error}</p>}
     {!loading && !error && magazines.length === 0 && <p>No magazines yet.</p>}
-    <div className="magazine-list">
+    <div className="product-grid">
       {magazines.map(magazine => <MagazineRow key={magazine.id} {...magazine}
         onUpdate={handleUpdateMagazine} onDelete={handleDeleteMagazine} onAddToCart={onAddToCart} cartPending={cartPending} canManage={isAdmin} />)}
     </div>

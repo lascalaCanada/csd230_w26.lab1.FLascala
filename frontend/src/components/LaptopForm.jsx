@@ -45,7 +45,7 @@ export default function LaptopForm({ onLaptopAdded }) {
     <label>Copies<input type="number" min="0" step="1" value={copies} onChange={e => setCopies(e.target.value)} required /></label>
     <label>RAM (GB)<input type="number" min="0" step="1" value={ramGb} onChange={e => setRamGb(e.target.value)} required /></label>
     <label>Storage (GB)<input type="number" min="0" step="1" value={storageGb} onChange={e => setStorageGb(e.target.value)} required /></label>
-    <button disabled={saving}>Save Laptop</button>
+    <button className="btn btn-primary" disabled={saving}>Save Laptop</button>
     {error && <p role="alert">{error}</p>}
   </form>;
 }
