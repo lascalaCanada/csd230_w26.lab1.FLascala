@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.TicketEntity;
-import csd230.lab1.exception.TicketNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.TicketRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,7 +37,7 @@ public class TicketRestController {
     @ApiResponse(responseCode = "200", description = "Item found")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public TicketEntity getOne(@PathVariable Long id) {
-        return ticketRepository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
+        return ticketRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("ticket", id));
     }
 
     @PostMapping
@@ -55,7 +55,7 @@ public class TicketRestController {
     @ApiResponse(responseCode = "200", description = "Item updated")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public TicketEntity update(@PathVariable Long id, @RequestBody TicketEntity newItem) {
-        TicketEntity ticket = ticketRepository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
+        TicketEntity ticket = ticketRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("ticket", id));
         ticket.setDescription(newItem.getDescription());
         ticket.setPrice(newItem.getPrice());
         return ticketRepository.save(ticket);
@@ -70,7 +70,7 @@ public class TicketRestController {
     public void delete(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!ticketRepository.existsById(id)) {
-            throw new TicketNotFoundException(id);
+            throw new ResourceNotFoundException("ticket", id);
         }
         ticketRepository.deleteById(id);
     }

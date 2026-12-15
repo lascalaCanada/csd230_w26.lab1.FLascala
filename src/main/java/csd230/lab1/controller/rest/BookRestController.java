@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.BookEntity;
-import csd230.lab1.exception.BookNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.BookRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -38,7 +38,7 @@ public class BookRestController {
     @ApiResponse(responseCode = "404", description = "Book not found")
     public BookEntity getBook(@PathVariable Long id) {
         // orElseThrow runs the exception only when no book has this id
-        return bookRepository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        return bookRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("book", id));
     }
 
     @PostMapping
@@ -56,7 +56,7 @@ public class BookRestController {
     @ApiResponse(responseCode = "200", description = "Book updated")
     @ApiResponse(responseCode = "404", description = "Book not found")
     public BookEntity updateBook(@PathVariable Long id, @RequestBody BookEntity newBook) {
-        BookEntity book = bookRepository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        BookEntity book = bookRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("book", id));
         book.setTitle(newBook.getTitle());
         book.setAuthor(newBook.getAuthor());
         book.setPrice(newBook.getPrice());
@@ -73,7 +73,7 @@ public class BookRestController {
     public void deleteBook(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!bookRepository.existsById(id)) {
-            throw new BookNotFoundException(id);
+            throw new ResourceNotFoundException("book", id);
         }
         bookRepository.deleteById(id);
     }

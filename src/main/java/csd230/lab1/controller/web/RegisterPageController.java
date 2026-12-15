@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.UserEntity;
 import csd230.lab1.repositories.UserRepository;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
-public class RegisterController {
+public class RegisterPageController {
 
     @Autowired
     private UserRepository userRepository;

@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.auth.JwtUtil;
 import csd230.lab1.dtos.requests.LoginReq;
@@ -21,12 +21,12 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/rest/auth")
-public class AuthController {
+public class AuthRestController {
 
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
 
-    public AuthController(AuthenticationManager authenticationManager, JwtUtil jwtUtil) {
+    public AuthRestController(AuthenticationManager authenticationManager, JwtUtil jwtUtil) {
         this.authenticationManager = authenticationManager;
         this.jwtUtil = jwtUtil;
     }

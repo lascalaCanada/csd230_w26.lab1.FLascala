@@ -1,6 +1,5 @@
 package csd230.lab1.entities;
 
-import csd230.lab1.pojos.SaleableItem;
 import jakarta.persistence.*;
 
 import java.io.Serializable;

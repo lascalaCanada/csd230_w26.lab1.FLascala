@@ -48,7 +48,7 @@ public class WebSecurityConfig {
         return provider;
     }
 
-    // The login endpoint (AuthController) uses this manager to check username and password
+    // The login endpoint (AuthRestController) uses this manager to check username and password
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();

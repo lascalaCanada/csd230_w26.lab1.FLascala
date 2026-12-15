@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.DiscMagEntity;
-import csd230.lab1.exception.DiscMagNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.DiscMagRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,7 +37,7 @@ public class DiscMagRestController {
     @ApiResponse(responseCode = "200", description = "Item found")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public DiscMagEntity getOne(@PathVariable Long id) {
-        return discMagRepository.findById(id).orElseThrow(() -> new DiscMagNotFoundException(id));
+        return discMagRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("disc magazine", id));
     }
 
     @PostMapping
@@ -55,7 +55,7 @@ public class DiscMagRestController {
     @ApiResponse(responseCode = "200", description = "Item updated")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public DiscMagEntity update(@PathVariable Long id, @RequestBody DiscMagEntity newItem) {
-        DiscMagEntity discMag = discMagRepository.findById(id).orElseThrow(() -> new DiscMagNotFoundException(id));
+        DiscMagEntity discMag = discMagRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("disc magazine", id));
         discMag.setTitle(newItem.getTitle());
         discMag.setPrice(newItem.getPrice());
         discMag.setCopies(newItem.getCopies());
@@ -74,7 +74,7 @@ public class DiscMagRestController {
     public void delete(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!discMagRepository.existsById(id)) {
-            throw new DiscMagNotFoundException(id);
+            throw new ResourceNotFoundException("disc magazine", id);
         }
         discMagRepository.deleteById(id);
     }

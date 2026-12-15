@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.SmartPhoneEntity;
-import csd230.lab1.exception.SmartPhoneNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.SmartPhoneRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,7 +37,7 @@ public class SmartPhoneRestController {
     @ApiResponse(responseCode = "200", description = "Item found")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public SmartPhoneEntity getOne(@PathVariable Long id) {
-        return smartPhoneRepository.findById(id).orElseThrow(() -> new SmartPhoneNotFoundException(id));
+        return smartPhoneRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("smartphone", id));
     }
 
     @PostMapping
@@ -55,7 +55,7 @@ public class SmartPhoneRestController {
     @ApiResponse(responseCode = "200", description = "Item updated")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public SmartPhoneEntity update(@PathVariable Long id, @RequestBody SmartPhoneEntity newItem) {
-        SmartPhoneEntity smartPhone = smartPhoneRepository.findById(id).orElseThrow(() -> new SmartPhoneNotFoundException(id));
+        SmartPhoneEntity smartPhone = smartPhoneRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("smartphone", id));
         smartPhone.setBrand(newItem.getBrand());
         smartPhone.setDescription(newItem.getDescription());
         smartPhone.setPrice(newItem.getPrice());
@@ -74,7 +74,7 @@ public class SmartPhoneRestController {
     public void delete(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!smartPhoneRepository.existsById(id)) {
-            throw new SmartPhoneNotFoundException(id);
+            throw new ResourceNotFoundException("smartphone", id);
         }
         smartPhoneRepository.deleteById(id);
     }

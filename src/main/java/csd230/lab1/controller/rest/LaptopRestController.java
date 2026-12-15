@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.LaptopEntity;
-import csd230.lab1.exception.LaptopNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.LaptopRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,7 +37,7 @@ public class LaptopRestController {
     @ApiResponse(responseCode = "200", description = "Item found")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public LaptopEntity getOne(@PathVariable Long id) {
-        return laptopRepository.findById(id).orElseThrow(() -> new LaptopNotFoundException(id));
+        return laptopRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("laptop", id));
     }
 
     @PostMapping
@@ -55,7 +55,7 @@ public class LaptopRestController {
     @ApiResponse(responseCode = "200", description = "Item updated")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public LaptopEntity update(@PathVariable Long id, @RequestBody LaptopEntity newItem) {
-        LaptopEntity laptop = laptopRepository.findById(id).orElseThrow(() -> new LaptopNotFoundException(id));
+        LaptopEntity laptop = laptopRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("laptop", id));
         laptop.setBrand(newItem.getBrand());
         laptop.setDescription(newItem.getDescription());
         laptop.setPrice(newItem.getPrice());
@@ -75,7 +75,7 @@ public class LaptopRestController {
     public void delete(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!laptopRepository.existsById(id)) {
-            throw new LaptopNotFoundException(id);
+            throw new ResourceNotFoundException("laptop", id);
         }
         laptopRepository.deleteById(id);
     }

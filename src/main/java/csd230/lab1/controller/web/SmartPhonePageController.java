@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.SmartPhoneEntity;
 import csd230.lab1.repositories.SmartPhoneRepository;
@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Controller
 @RequestMapping("/smartphones")
-public class SmartPhoneController {
+public class SmartPhonePageController {
 
     @Autowired
     private SmartPhoneRepository smartPhoneRepository;

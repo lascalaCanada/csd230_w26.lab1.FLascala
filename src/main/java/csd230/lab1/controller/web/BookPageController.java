@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.BookEntity;
 import csd230.lab1.repositories.BookRepository;
@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Controller
 @RequestMapping("/books")
-public class BookController {
+public class BookPageController {
 
     @Autowired
     private BookRepository bookRepository;

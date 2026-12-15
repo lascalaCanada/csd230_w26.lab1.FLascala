@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.CartEntity;
 import csd230.lab1.entities.UserEntity;
@@ -18,7 +18,7 @@ import java.security.Principal;
 /**
  * REST controller for the cart of the signed-in user. It returns JSON instead of Thymeleaf pages.
  * The browser only sends a product id: the owner always comes from the logged-in user (Principal).
- * The MVC CartController (HTML redirects) is kept as it was.
+ * The MVC CartPageController (HTML redirects) is kept as it was.
  */
 @RestController
 @RequestMapping("/api/rest/carts")

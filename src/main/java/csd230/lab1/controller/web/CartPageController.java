@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.CartEntity;
 import csd230.lab1.entities.OrderEntity;
@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
  */
 @Controller
 @RequestMapping("/cart")
-public class CartController {
+public class CartPageController {
 
     @Autowired
     private CartRepository cartRepository;

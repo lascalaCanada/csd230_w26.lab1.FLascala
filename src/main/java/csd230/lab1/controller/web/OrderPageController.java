@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.OrderEntity;
 import csd230.lab1.repositories.OrderRepository;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
  */
 @Controller
 @RequestMapping("/orders")
-public class OrderController {
+public class OrderPageController {
 
     @Autowired
     private OrderRepository orderRepository;

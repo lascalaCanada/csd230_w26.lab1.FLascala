@@ -1,4 +1,4 @@
-package csd230.lab1.pojos;
+package csd230.lab1.entities;
 
 public interface SaleableItem {
     void sellItem();

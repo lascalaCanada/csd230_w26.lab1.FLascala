@@ -1,4 +1,4 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.web;
 
 import csd230.lab1.entities.LaptopEntity;
 import csd230.lab1.repositories.LaptopRepository;
@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Controller
 @RequestMapping("/laptops")
-public class LaptopController {
+public class LaptopPageController {
 
     @Autowired
     private LaptopRepository laptopRepository;

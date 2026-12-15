@@ -1,7 +1,7 @@
-package csd230.lab1.controller;
+package csd230.lab1.controller.rest;
 
 import csd230.lab1.entities.MagazineEntity;
-import csd230.lab1.exception.MagazineNotFoundException;
+import csd230.lab1.exception.ResourceNotFoundException;
 import csd230.lab1.repositories.MagazineRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,7 +37,7 @@ public class MagazineRestController {
     @ApiResponse(responseCode = "200", description = "Item found")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public MagazineEntity getOne(@PathVariable Long id) {
-        return magazineRepository.findById(id).orElseThrow(() -> new MagazineNotFoundException(id));
+        return magazineRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("magazine", id));
     }
 
     @PostMapping
@@ -55,7 +55,7 @@ public class MagazineRestController {
     @ApiResponse(responseCode = "200", description = "Item updated")
     @ApiResponse(responseCode = "404", description = "Item not found")
     public MagazineEntity update(@PathVariable Long id, @RequestBody MagazineEntity newItem) {
-        MagazineEntity magazine = magazineRepository.findById(id).orElseThrow(() -> new MagazineNotFoundException(id));
+        MagazineEntity magazine = magazineRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("magazine", id));
         magazine.setTitle(newItem.getTitle());
         magazine.setPrice(newItem.getPrice());
         magazine.setCopies(newItem.getCopies());
@@ -73,7 +73,7 @@ public class MagazineRestController {
     public void delete(@PathVariable Long id) {
         // deleteById does nothing when the id is missing, so check first to return a 404
         if (!magazineRepository.existsById(id)) {
-            throw new MagazineNotFoundException(id);
+            throw new ResourceNotFoundException("magazine", id);
         }
         magazineRepository.deleteById(id);
     }
