@@ -15,39 +15,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice(annotations = RestController.class)
 public class RestExceptionAdvice {
 
-    @ExceptionHandler(BookNotFoundException.class)
+    // One handler for every "not found" case (books, laptops, magazines, ...)
+    @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String bookNotFoundHandler(BookNotFoundException ex) {
-        return ex.getMessage();
-    }
-
-    @ExceptionHandler(MagazineNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String magazineNotFoundHandler(MagazineNotFoundException ex) {
-        return ex.getMessage();
-    }
-
-    @ExceptionHandler(DiscMagNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String discMagNotFoundHandler(DiscMagNotFoundException ex) {
-        return ex.getMessage();
-    }
-
-    @ExceptionHandler(TicketNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String ticketNotFoundHandler(TicketNotFoundException ex) {
-        return ex.getMessage();
-    }
-
-    @ExceptionHandler(LaptopNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String laptopNotFoundHandler(LaptopNotFoundException ex) {
-        return ex.getMessage();
-    }
-
-    @ExceptionHandler(SmartPhoneNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public String smartPhoneNotFoundHandler(SmartPhoneNotFoundException ex) {
+    public String notFoundHandler(ResourceNotFoundException ex) {
         return ex.getMessage();
     }
 

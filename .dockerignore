@@ -1,0 +1,16 @@
+# Files that must not be sent to Docker (big, rebuilt inside the image, or private)
+.git
+.github
+.idea
+**/node_modules
+**/target
+**/dist
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+src/main/resources/application-mysql.properties
+docker-compose.yaml
+*.log
