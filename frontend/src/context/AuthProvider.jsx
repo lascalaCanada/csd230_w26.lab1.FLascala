@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { hasRole } from './tokenRoles.js';
+import { hasRole } from '../utils/tokenRoles.js';
 import { AuthContext } from './AuthContext.js';
 
 // Keeps the JWT in React state and in localStorage (so a page reload keeps the login).
@@ -7,7 +7,7 @@ import { AuthContext } from './AuthContext.js';
 export default function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('token'));
 
-  // The response interceptor in api.js sends 'auth:invalid' when the server rejects the token
+  // The response interceptor in api/client.js sends 'auth:invalid' when the server rejects the token
   useEffect(() => {
     function invalidSession() { setToken(null); }
     window.addEventListener('auth:invalid', invalidSession);

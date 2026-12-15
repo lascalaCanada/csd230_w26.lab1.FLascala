@@ -1,20 +1,20 @@
-import errorText from './errorText.js';
-import api from './api.js';
+import errorText from './utils/errorText.js';
+import api from './api/client.js';
 import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate } from 'react-router';
-import NavBar from './NavBar.jsx';
-import Home from './Home.jsx';
-import MagazineList from './MagazineList.jsx';
-import AddBookForm from './AddBookForm.jsx';
-import BookList from './BookList.jsx';
-import LaptopForm from './LaptopForm.jsx';
-import LaptopList from './LaptopList.jsx';
+import NavBar from './components/NavBar.jsx';
+import HomePage from './pages/HomePage.jsx';
+import MagazineListPage from './pages/MagazineListPage.jsx';
+import BookForm from './components/BookForm.jsx';
+import BookListPage from './pages/BookListPage.jsx';
+import LaptopForm from './components/LaptopForm.jsx';
+import LaptopListPage from './pages/LaptopListPage.jsx';
 import './App.css';
-import AuthProvider from './AuthProvider.jsx';
-import useAuth from './useAuth.js';
-import Login from './Login.jsx';
-import ProtectedRoute from './ProtectedRoute.jsx';
-import DisplayCart from './DisplayCart.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
+import useAuth from './hooks/useAuth.js';
+import LoginPage from './pages/LoginPage.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import CartPage from './pages/CartPage.jsx';
 
 // App only holds the login state and the public /login page.
 // Every other page is inside ProtectedRoute, so it needs a token.
@@ -22,7 +22,7 @@ export default function App() {
   return <AuthProvider><main className="app-container">
     <h1>My Bookstore Frontend</h1>
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute />}><Route path="*" element={<SignedInBookApp />} /></Route>
     </Routes>
   </main></AuthProvider>;
@@ -165,14 +165,14 @@ function BookApp() {
     <NavBar cartCount={cart?.products?.length ?? 0} />
     {cartError && <p role="status">Cart: {cartError}</p>}
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/inventory" element={<BookList books={books} loading={loading} error={error}
+      <Route path="/" element={<HomePage />} />
+      <Route path="/inventory" element={<BookListPage books={books} loading={loading} error={error}
         onDelete={handleDeleteBook} onUpdate={handleUpdateBook} canManage={isAdmin} onAddToCart={changeCart} cartPending={cartLoading || cartPending} />} />
-      <Route path="/cart" element={<DisplayCart cart={cart} loading={cartLoading} error={cartError} pending={cartPending} onRemove={id => changeCart(id, true)} />} />
+      <Route path="/cart" element={<CartPage cart={cart} loading={cartLoading} error={cartError} pending={cartPending} onRemove={id => changeCart(id, true)} />} />
       {/* A USER who types /add directly sees a message instead of the form */}
-      <Route path="/add" element={isAdmin ? <AddBookForm onBookAdded={handleBookAdded} /> : <p role="alert">Administrator access is required.</p>} />
-      <Route path="/magazines" element={<MagazineList onAddToCart={changeCart} cartPending={cartLoading || cartPending} />} />
-      <Route path="/laptops" element={<LaptopList laptops={laptops} loading={laptopsLoading} error={laptopsError}
+      <Route path="/add" element={isAdmin ? <BookForm onBookAdded={handleBookAdded} /> : <p role="alert">Administrator access is required.</p>} />
+      <Route path="/magazines" element={<MagazineListPage onAddToCart={changeCart} cartPending={cartLoading || cartPending} />} />
+      <Route path="/laptops" element={<LaptopListPage laptops={laptops} loading={laptopsLoading} error={laptopsError}
         onDelete={handleDeleteLaptop} onUpdate={handleUpdateLaptop} canManage={isAdmin} onAddToCart={changeCart} cartPending={cartLoading || cartPending} />} />
       <Route path="/laptops/add" element={isAdmin ? <LaptopForm onLaptopAdded={handleLaptopAdded} /> : <p role="alert">Administrator access is required.</p>} />
       <Route path="*" element={<h2>Page not found</h2>} />

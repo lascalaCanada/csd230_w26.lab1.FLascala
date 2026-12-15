@@ -1,8 +1,8 @@
-import errorText from './errorText.js';
+import errorText from '../utils/errorText.js';
 import { useState } from 'react';
 
 // One book row. It can show the book or an inline edit form
-export default function Book({ book, onDelete, onUpdate, onAddToCart, cartPending, canManage }) {
+export default function BookRow({ book, onDelete, onUpdate, onAddToCart, cartPending, canManage }) {
   const [isEditing, setIsEditing] = useState(false);
   // The draft keeps the typed values until Save; the saved book (props) is never changed here
   const [draft, setDraft] = useState(book);

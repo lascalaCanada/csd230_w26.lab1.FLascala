@@ -1,8 +1,8 @@
-import errorText from './errorText.js';
+import errorText from '../utils/errorText.js';
 import { useState } from 'react';
 
-// One laptop row. It can show the laptop or an inline edit form (same idea as Book.jsx)
-export default function Laptop({ laptop, onDelete, onUpdate, onAddToCart, cartPending, canManage }) {
+// One laptop row. It can show the laptop or an inline edit form (same idea as BookRow.jsx)
+export default function LaptopRow({ laptop, onDelete, onUpdate, onAddToCart, cartPending, canManage }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(laptop);
   const [error, setError] = useState('');

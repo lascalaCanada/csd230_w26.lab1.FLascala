@@ -1,5 +1,5 @@
 // Only displays the cart that App holds and calls onRemove; it never loads or owns the cart.
-export default function DisplayCart({ cart, loading, error, pending, onRemove }) {
+export default function CartPage({ cart, loading, error, pending, onRemove }) {
   return <section aria-label="Your cart">
     <h2>Your cart</h2>
     {loading && <p>Loading cart...</p>}

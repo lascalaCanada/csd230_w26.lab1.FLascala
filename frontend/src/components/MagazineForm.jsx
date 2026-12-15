@@ -1,9 +1,9 @@
-import errorText from './errorText.js';
-import useAuth from './useAuth.js';
-import api from './api.js';
+import errorText from '../utils/errorText.js';
+import useAuth from '../hooks/useAuth.js';
+import api from '../api/client.js';
 import { useState } from 'react';
 
-// Controlled form for a new magazine (same pattern as AddBookForm)
+// Controlled form for a new magazine (same pattern as BookForm)
 export default function MagazineForm({ onMagazineAdded }) {
   const { token } = useAuth();
   // True only while the same login that opened this form is still active

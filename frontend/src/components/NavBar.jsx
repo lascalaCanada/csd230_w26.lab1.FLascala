@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router';
-import useAuth from './useAuth.js';
+import useAuth from '../hooks/useAuth.js';
 
 // Link changes the URL without reloading the page. The bar stays visible because it is outside Routes
 export default function NavBar({ cartCount }) {

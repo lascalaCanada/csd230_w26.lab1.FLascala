@@ -1,8 +1,8 @@
-import errorText from './errorText.js';
+import errorText from '../utils/errorText.js';
 import { useState } from 'react';
 
 // One magazine row. The fields arrive as separate props (spread from the magazine object)
-export default function Magazine({ id, title, price, copies, orderQty, currentIssue, onUpdate, onDelete, onAddToCart, cartPending, canManage }) {
+export default function MagazineRow({ id, title, price, copies, orderQty, currentIssue, onUpdate, onDelete, onAddToCart, cartPending, canManage }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState({ title, price, copies, orderQty, currentIssue });
   const [error, setError] = useState('');

@@ -1,6 +1,6 @@
-import errorText from './errorText.js';
-import useAuth from './useAuth.js';
-import api from './api.js';
+import errorText from '../utils/errorText.js';
+import useAuth from '../hooks/useAuth.js';
+import api from '../api/client.js';
 import { useState } from 'react';
 
 // Controlled form for a new laptop. Laptop has no title: its name is the "description" field
